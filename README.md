@@ -1,26 +1,39 @@
 # Jus Buckingham
 
-Entrepreneur | Engineer | Producer  
-Los Angeles, CA
+**Renaissance Man**
 
-Jus Buckingham is an entrepreneur, engineer, and producer working at the intersection of technology, culture, and modern media. His work focuses on building thoughtful, well-structured software products that simplify complex systems and create clarity for real-world use.
+Jus Buckingham is a software engineer, entrepreneur, creative producer, and founder of LegatePro.
 
-## Founder
+[Visit jusbuckingham.com](https://jusbuckingham.com/)
 
-- **[LegatePro](https://legatepro.com/)** — A modern command center for estate and probate workflows, designed to make complex administrative processes more accessible, organized, and efficient.
+## On the site
 
-## Selected Interview
+- [About Jus](https://jusbuckingham.com/#about) covers his background in software development, creative production, and live performance.
+- [LegatePro](https://legatepro.com/) helps executors organize records, track tasks and expenses, and prepare estate accounting reports. Its [Knowledge Center](https://legatepro.com/knowledge-center) offers probate guides and checklists.
+- [Consulting](https://jusbuckingham.com/#consulting) offers 30-minute Google Meet sessions on probate workflows and technology and AI. Clients request a session by email, receive the rate before confirming, and are invoiced separately.
+- [Favorites](https://jusbuckingham.com/#favs) lists selected books, films, and albums.
 
-- **[ABE Podcast — Keep the Faith](https://podcasts.apple.com/us/podcast/jus-buckingham-keep-the-faith/id1527013923?i=1000508511584)**
+## Local development
 
-## Tech
+The site uses Next.js, React, TypeScript, and Tailwind CSS. Use Node.js 26 and npm.
 
-Next.js • TypeScript • Tailwind CSS • Vercel
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). The homepage lives in [`pages/index.tsx`](pages/index.tsx).
+
+```sh
+npm run lint
+npm run build
+npm start
+```
+
+Vercel builds the production site from `main`.
 
 ## Contact
 
-[Contact](mailto:jus.buckingham@gmail.com)
+[Email Jus Buckingham](mailto:jus.buckingham@gmail.com)
 
----
-
-© Jus Buckingham
+Colossians 3:23
