@@ -8,8 +8,11 @@ const PORTRAIT = '/images/grama-and-jus.jpeg';
 const PORTRAIT_URL = new URL(PORTRAIT, SITE_URL).href;
 const LEGATEPRO = 'https://legatepro.com/';
 const INTERVIEW = 'https://podcasts.apple.com/us/podcast/jus-buckingham-keep-the-faith/id1527013923?i=1000508511584';
-const TITLE = 'Jus Buckingham | Entrepreneur, Engineer & Producer';
-const DESCRIPTION = 'Jus Buckingham is an entrepreneur, engineer, producer, and founder of LegatePro.';
+const GITHUB_PROFILE = 'https://github.com/jusbuckingham';
+const NAME = 'Jus Buckingham';
+const TITLE = `${NAME} | Software Engineer & LegatePro Founder`;
+const LEGATEPRO_NAME = 'LegatePro';
+const DESCRIPTION = `${NAME} is a software engineer, entrepreneur, and creative producer. He founded ${LEGATEPRO_NAME}, probate software for executors.`;
 const LINK = 'underline decoration-1 underline-offset-4 hover:decoration-2';
 const LABEL = 'text-sm font-semibold uppercase tracking-widest';
 
@@ -57,12 +60,21 @@ const Home: NextPage = () => (
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: 'Jus K. Buckingham',
+          '@type': 'ProfilePage',
+          '@id': `${SITE_URL}#profile`,
           url: SITE_URL,
-          email: `mailto:${CONTACT_EMAIL}`,
-          jobTitle: 'Entrepreneur, Engineer, and Producer',
-          image: PORTRAIT_URL,
+          mainEntity: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}#person`,
+            name: NAME,
+            alternateName: 'Jus K. Buckingham',
+            url: SITE_URL,
+            description: DESCRIPTION,
+            email: `mailto:${CONTACT_EMAIL}`,
+            jobTitle: ['Software Engineer', 'Entrepreneur', 'Creative Producer'],
+            image: PORTRAIT_URL,
+            sameAs: [GITHUB_PROFILE],
+          },
         }),
       }} />
     </Head>
@@ -71,7 +83,7 @@ const Home: NextPage = () => (
       Skip to content
     </a>
     <header className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-[#d6ccc2] px-6 py-5 sm:px-10">
-      <span className="font-serif text-xl font-bold">Jus Buckingham</span>
+      <span className="font-serif text-xl font-bold">{NAME}</span>
       <nav aria-label="Primary" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:gap-x-8">
         <a className="hover:underline" href="#about">About</a>
         <a className="hover:underline" href="#work">Work</a>
@@ -83,12 +95,11 @@ const Home: NextPage = () => (
     <main id="content" tabIndex={-1} className="mx-auto max-w-7xl px-6 sm:px-10">
       <section id="about" aria-labelledby="intro" className="grid items-center gap-10 py-12 md:grid-cols-2 md:gap-14 md:py-20">
         <div>
-          <p className={`${LABEL} text-[#8a263d]`}>Entrepreneur · Engineer · Producer</p>
-          <h1 id="intro" className="mt-4 font-serif text-6xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-            Jus Buckingham
+          <h1 id="intro" className="font-serif text-6xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+            {NAME}
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#53453f]">
-            I build software and produce creative work. My background spans software engineering, creative production, and live performance.
+            {DESCRIPTION} His creative background includes live performance.
           </p>
           <a className="mt-7 inline-flex bg-[#762039] px-5 py-3 font-semibold text-white hover:bg-[#57162a]" href="#work">
             Explore my work
@@ -111,8 +122,8 @@ const Home: NextPage = () => (
       <section id="work" aria-labelledby="work-heading" className="grid gap-8 border-t border-[#d6ccc2] py-12 md:grid-cols-2 md:py-16">
         <div className="bg-[#762039] p-7 text-[#fffaf5] sm:p-10">
           <h2 id="work-heading" className={LABEL}>Featured work</h2>
-          <h3 className="mt-4 font-serif text-4xl sm:text-5xl">LegatePro</h3>
-          <p className="mt-4 max-w-md leading-relaxed">I founded LegatePro to help people organize and manage estate and probate workflows.</p>
+          <h3 className="mt-4 font-serif text-4xl sm:text-5xl">{LEGATEPRO_NAME}</h3>
+          <p className="mt-4 max-w-md leading-relaxed">LegatePro helps executors track estate tasks, organize documents, and manage estate accounting during probate.</p>
           <a className={`mt-6 inline-block font-semibold ${LINK}`} href={LEGATEPRO}>Visit LegatePro</a>
         </div>
         <div id="selected-works" className="border border-[#d6ccc2] p-7 sm:p-10">
@@ -147,7 +158,10 @@ const Home: NextPage = () => (
           <h2 className="font-serif text-3xl">Get in touch</h2>
           <a className={`mt-3 inline-block break-all ${LINK}`} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
-        <p className="text-sm text-[#e0d2c9]">&copy; {new Date().getFullYear()} Jus Buckingham</p>
+        <div className="space-y-3 text-sm text-[#e0d2c9]">
+          <a className={LINK} href={GITHUB_PROFILE}>GitHub profile</a>
+          <p>&copy; {new Date().getFullYear()} {NAME}</p>
+        </div>
       </div>
     </footer>
   </div>
