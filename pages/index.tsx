@@ -202,6 +202,9 @@ const Home: NextPage = () => (
           <p>&copy; {new Date().getFullYear()} {NAME}</p>
         </div>
       </div>
+      <p className="mx-auto max-w-7xl border-t border-[#4f403b] px-6 py-4 text-center text-sm text-[#e0d2c9] sm:px-10">
+        Colossians 3:23
+      </p>
     </footer>
   </div>
 );
