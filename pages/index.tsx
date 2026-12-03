@@ -160,7 +160,8 @@ const Home: NextPage = () => (
           <h1 id="intro" className="font-serif text-[clamp(3.125rem,8vw,7.75rem)] leading-[0.94] tracking-tight text-[#541a2c]">
             {NAME}
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#53453f] sm:text-xl">
+          <p className="mt-4 font-serif text-2xl italic text-[#762039]">Renaissance Man</p>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-[#53453f] sm:text-xl">
             {DESCRIPTION}
           </p>
           <a className="mt-7 inline-flex rounded-sm bg-[#762039] px-5 py-3 font-semibold text-white hover:bg-[#57162a]" href="#work">
