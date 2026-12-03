@@ -138,7 +138,7 @@ const Home: NextPage = () => (
       <section id="about" aria-labelledby="about-heading" className="grid gap-5 border-t border-[#d6ccc2] py-10 md:grid-cols-3 md:gap-10 md:py-14">
         <h2 id="about-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">About Jus</h2>
         <p id="interests" className="max-w-2xl text-lg leading-relaxed text-[#53453f] md:col-span-2">
-          Jus’s background includes software development, creative production, and live performance. His interests span art, business, and technology, with an emphasis on design and storytelling.
+          Jus&#39; background includes software development, creative production, and live performance. His interests span art, business, and technology, with an emphasis on design and storytelling.
         </p>
       </section>
 
