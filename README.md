@@ -10,7 +10,7 @@ Jus Buckingham is a software engineer, entrepreneur, creative producer, and foun
 
 - [About Jus](https://jusbuckingham.com/#about) covers his background in software development, creative production, and live performance.
 - [LegatePro](https://legatepro.com/) helps executors organize records, track tasks and expenses, and prepare estate accounting reports. Its [Knowledge Center](https://legatepro.com/knowledge-center) offers probate guides and checklists.
-- [Consulting](https://jusbuckingham.com/#consulting) offers 30-minute Google Meet sessions on probate workflows and technology and AI. Clients request a session by email, receive the rate before confirming, and are invoiced separately.
+- [Consulting](https://jusbuckingham.com/#consulting) offers 30-minute Google Meet sessions on probate workflows and technology and AI. Clients choose a time at [JKB21](https://jkb21.com/#services) and see the price at checkout.
 - [Favorites](https://jusbuckingham.com/#favs) lists selected books, films, and albums.
 
 ## Local development
