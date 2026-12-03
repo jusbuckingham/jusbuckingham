@@ -84,7 +84,7 @@ const Home: NextPage = () => (
     </a>
     <header className="border-b border-[#d6ccc2]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-5 sm:px-10">
-        <a href="/" className="font-serif text-xl font-bold">{NAME}</a>
+        <span className="font-serif text-xl font-bold">{NAME}</span>
         <nav aria-label="Primary" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:gap-x-8">
           <a className="hover:underline" href="#about">About</a>
           <a className="hover:underline" href="#work">Work</a>
