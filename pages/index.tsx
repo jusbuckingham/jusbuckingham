@@ -1,262 +1,156 @@
-import { NextPage } from 'next';
+import type { NextPage } from 'next';
 import Head from 'next/head';
 import Image from 'next/image';
-import Layout from '../components/Layout';
 
-const LINK_CLASS =
-  'text-indigo-600 underline decoration-1 underline-offset-2 hover:decoration-2 hover:text-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-crimson';
-
+const SITE_URL = 'https://jusbuckingham.com/';
 const CONTACT_EMAIL = 'jus.buckingham@gmail.com';
+const PORTRAIT = '/images/grama-and-jus.jpeg';
+const PORTRAIT_URL = new URL(PORTRAIT, SITE_URL).href;
+const LEGATEPRO = 'https://legatepro.com/';
+const INTERVIEW = 'https://podcasts.apple.com/us/podcast/jus-buckingham-keep-the-faith/id1527013923?i=1000508511584';
+const TITLE = 'Jus Buckingham | Entrepreneur, Engineer & Producer';
+const DESCRIPTION = 'Jus Buckingham is an entrepreneur, engineer, producer, and founder of LegatePro.';
+const LINK = 'underline decoration-1 underline-offset-4 hover:decoration-2';
+const LABEL = 'text-sm font-semibold uppercase tracking-widest';
 
-const Home: NextPage = () => {
-  const sections = [
-    {
-      id: 'about',
-      title: 'About',
-      content: (
+const favorites = [
+  {
+    category: 'Books',
+    items: [
+      { name: 'The Fountainhead', url: 'https://en.wikipedia.org/wiki/The_Fountainhead' },
+      { name: 'Atlas Shrugged', url: 'https://en.wikipedia.org/wiki/Atlas_Shrugged' },
+      { name: 'Siddhartha', url: 'https://en.wikipedia.org/wiki/Siddhartha_(novel)' },
+      { name: 'Post Office', url: 'https://en.wikipedia.org/wiki/Post_Office_(novel)' },
+    ],
+  },
+  {
+    category: 'Movies',
+    items: [
+      { name: 'On the Waterfront', url: 'https://en.wikipedia.org/wiki/On_the_Waterfront' },
+      { name: 'Sunset Blvd.', url: 'https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)' },
+      { name: 'Days of Heaven', url: 'https://en.wikipedia.org/wiki/Days_of_Heaven' },
+    ],
+  },
+  {
+    category: 'Albums',
+    items: [
+      { name: 'Voodoo', url: 'https://en.wikipedia.org/wiki/Voodoo_(D%27Angelo_album)' },
+      { name: 'Aja', url: 'https://en.wikipedia.org/wiki/Aja_(album)' },
+      { name: 'Pieces of a Man', url: 'https://en.wikipedia.org/wiki/Pieces_of_a_Man' },
+    ],
+  },
+];
+
+const Home: NextPage = () => (
+  <div className="min-h-screen bg-[#f8f5ef] text-[#231b19] antialiased [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4">
+    <Head>
+      <title>{TITLE}</title>
+      <meta name="description" content={DESCRIPTION} key="description" />
+      <meta property="og:title" content={TITLE} key="og:title" />
+      <meta property="og:description" content={DESCRIPTION} key="og:description" />
+      <meta property="og:image" content={PORTRAIT_URL} key="og:image" />
+      <meta property="og:image:alt" content="Jus with his grandmother in Detroit" key="og:image:alt" />
+      <meta name="twitter:title" content={TITLE} key="twitter:title" />
+      <meta name="twitter:description" content={DESCRIPTION} key="twitter:description" />
+      <meta name="twitter:image" content={PORTRAIT_URL} key="twitter:image" />
+      <meta name="twitter:image:alt" content="Jus with his grandmother in Detroit" key="twitter:image:alt" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: 'Jus K. Buckingham',
+          url: SITE_URL,
+          email: `mailto:${CONTACT_EMAIL}`,
+          jobTitle: 'Entrepreneur, Engineer, and Producer',
+          image: PORTRAIT_URL,
+        }),
+      }} />
+    </Head>
+
+    <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">
+      Skip to content
+    </a>
+    <header className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-[#d6ccc2] px-6 py-5 sm:px-10">
+      <span className="font-serif text-xl font-bold">Jus Buckingham</span>
+      <nav aria-label="Primary" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:gap-x-8">
+        <a className="hover:underline" href="#about">About</a>
+        <a className="hover:underline" href="#work">Work</a>
+        <a className="hover:underline" href="#favs">Favorites</a>
+        <a className="hover:underline" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="content" tabIndex={-1} className="mx-auto max-w-7xl px-6 sm:px-10">
+      <section id="about" aria-labelledby="intro" className="grid items-center gap-10 py-12 md:grid-cols-2 md:gap-14 md:py-20">
         <div>
-          <p>
-            Jus Buckingham is an entrepreneur, engineer, and producer whose work sits at the intersection of technology, culture, and modern media. With a background spanning software engineering, creative production, and live performance, he brings a multidisciplinary perspective to building products and stories that connect technical depth with human experience.
+          <p className={`${LABEL} text-[#8a263d]`}>Entrepreneur · Engineer · Producer</p>
+          <h1 id="intro" className="mt-4 font-serif text-6xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+            Jus Buckingham
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#53453f]">
+            I build software and produce creative work. My background spans software engineering, creative production, and live performance.
           </p>
-          <p className="mt-4">
-            He is the founder of{' '}
-            <a
-              href="https://legatepro.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={LINK_CLASS}
-            >
-              LegatePro
-            </a>
-            , a modern command center for estate and probate workflows designed to make complex administrative processes more accessible, organized, and efficient.
-          </p>
-          <p className="mt-4">
-            His broader work reflects a continuing interest in design, systems, storytelling, and the ways technology can support clarity, creativity, and independent thinking.
-          </p>
+          <a className="mt-7 inline-flex bg-[#762039] px-5 py-3 font-semibold text-white hover:bg-[#57162a]" href="#work">
+            Explore my work
+          </a>
         </div>
-      ),
-    },
-    {
-      id: 'interests',
-      title: 'Interests',
-      content: (
-        <ul className="list-disc list-inside ml-6">
-          <li>Art</li>
-          <li>Business</li>
-          <li>Technology</li>
-        </ul>
-      ),
-    },
-    {
-      id: 'favs',
-      title: 'Favorites',
-      content: (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            {
-              category: 'Books',
-              items: [
-                { name: 'The Fountainhead | Atlas Shrugged', url: 'https://en.wikipedia.org/wiki/The_Fountainhead|https://en.wikipedia.org/wiki/Atlas_Shrugged' },
-                { name: 'Siddhartha', url: 'https://en.wikipedia.org/wiki/Siddhartha_(novel)' },
-                { name: 'Post Office', url: 'https://en.wikipedia.org/wiki/Post_Office_(novel)' },
-              ]
-            },
-            {
-              category: 'Movies',
-              items: [
-                { name: 'On the Waterfront', url: 'https://en.wikipedia.org/wiki/On_the_Waterfront' },
-                { name: 'Sunset Blvd.', url: 'https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)' },
-                { name: 'Days of Heaven', url: 'https://en.wikipedia.org/wiki/Days_of_Heaven' },
-              ]
-            },
-            {
-              category: 'Albums',
-              items: [
-                { name: 'Voodoo', url: 'https://en.wikipedia.org/wiki/Voodoo_(D%27Angelo_album)' },
-                { name: 'Aja', url: 'https://en.wikipedia.org/wiki/Aja_(album)' },
-                { name: 'Pieces of a Man', url: 'https://en.wikipedia.org/wiki/Pieces_of_a_Man' },
-              ]
-            },
-          ].map(({ category, items }) => (
-            <div key={category}>
-              <h3 className="text-2xl md:text-3xl font-bold mb-4">{category}</h3>
-              <ul className="list-disc list-inside ml-6">
-                {items.map(({ name, url }) => {
-                  if (name.includes('|')) {
-                    const [firstUrl, secondUrl] = url.split('|');
-                    const [firstName, secondName] = name.split('|').map((s) => s.trim());
+        <figure className="mx-auto w-full max-w-md md:ml-auto md:mr-0">
+          <Image
+            src={PORTRAIT}
+            alt="Jus with his grandmother in Detroit"
+            width={500}
+            height={500}
+            sizes="(min-width: 768px) 448px, (min-width: 500px) 448px, 90vw"
+            priority
+            className="h-auto w-full"
+          />
+          <figcaption className="mt-3 text-sm text-[#53453f]">With my grandmother in Detroit</figcaption>
+        </figure>
+      </section>
 
-                    return (
-                      <li key={name}>
-                        <a
-                          href={firstUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={LINK_CLASS}
-                        >
-                          {firstName}
-                        </a>
-                        {' | '}
-                        <a
-                          href={secondUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={LINK_CLASS}
-                        >
-                          {secondName}
-                        </a>
-                      </li>
-                    );
-                  }
+      <section id="work" aria-labelledby="work-heading" className="grid gap-8 border-t border-[#d6ccc2] py-12 md:grid-cols-2 md:py-16">
+        <div className="bg-[#762039] p-7 text-[#fffaf5] sm:p-10">
+          <h2 id="work-heading" className={LABEL}>Featured work</h2>
+          <h3 className="mt-4 font-serif text-4xl sm:text-5xl">LegatePro</h3>
+          <p className="mt-4 max-w-md leading-relaxed">I founded LegatePro to help people organize and manage estate and probate workflows.</p>
+          <a className={`mt-6 inline-block font-semibold ${LINK}`} href={LEGATEPRO}>Visit LegatePro</a>
+        </div>
+        <div id="selected-works" className="border border-[#d6ccc2] p-7 sm:p-10">
+          <h2 className={`${LABEL} text-[#8a263d]`}>Interview</h2>
+          <p className="mt-4 font-serif text-4xl sm:text-5xl">Keep the Faith</p>
+          <p className="mt-4 leading-relaxed text-[#53453f]">A conversation with Jus Buckingham on the ABE Podcast.</p>
+          <a className={`mt-6 inline-block font-semibold text-[#762039] ${LINK}`} href={INTERVIEW}>Listen on Apple Podcasts</a>
+        </div>
+      </section>
 
-                  return (
-                    <li key={name}>
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={LINK_CLASS}
-                      >
-                        {name}
-                      </a>
-                    </li>
-                  );
-                })}
+      <section id="favs" aria-labelledby="favorites-heading" className="border-t border-[#d6ccc2] py-12 md:py-16">
+        <h2 id="favorites-heading" className="font-serif text-4xl sm:text-5xl">Favorites</h2>
+        <p id="interests" className="mt-3 text-[#53453f]">Interests include art, business, and technology.</p>
+        <div className="mt-8 grid gap-7 sm:grid-cols-3">
+          {favorites.map(({ category, items }) => (
+            <div key={category} className="border-t border-[#d6ccc2] pt-4">
+              <h3 className={`${LABEL} text-[#8a263d]`}>{category}</h3>
+              <ul className="mt-4 space-y-3">
+                {items.map(({ name, url }) => (
+                  <li key={name}><a className={LINK} href={url}>{name}</a></li>
+                ))}
               </ul>
             </div>
           ))}
         </div>
-      ),
-    },
-    {
-      id: 'selected-works',
-      title: 'Interview',
-      content: (
-        <ul className="grid grid-cols-1 gap-4">
-          <li className="list-disc list-inside ml-4">
-            <a
-              href="https://podcasts.apple.com/us/podcast/jus-buckingham-keep-the-faith/id1527013923?i=1000508511584"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={LINK_CLASS}
-            >
-              ABE Podcast
-            </a>
-          </li>
-        </ul>
-      ),
-    },
-  ];
+      </section>
+    </main>
 
-  return (
-    <Layout>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:bg-white focus:text-gray-900 focus:p-2 focus:shadow focus:rounded">
-        Skip to content
-      </a>
-      <Head>
-        <title>Jus Buckingham | Artist, Technologist, Entrepreneur</title>
-        <meta
-          name="description"
-          content="The digital home of Jus Buckingham—entrepreneur, engineer, and producer. Founder of LegatePro. Explore interviews, influences, and contact information."
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="canonical" href="https://jusbuckingham.com/" />
-        <meta property="og:title" content="Jus Buckingham | Artist, Technologist, Entrepreneur" />
-        <meta property="og:description" content="The digital home of Jus Buckingham—entrepreneur, engineer, and producer. Founder of LegatePro. Explore interviews, influences, and contact information." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://jusbuckingham.com/" />
-        <meta property="og:image" content="https://jusbuckingham.com/images/grama-and-jus.jpeg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Jus Buckingham | Artist, Technologist, Entrepreneur" />
-        <meta name="twitter:description" content="The digital home of Jus Buckingham—founder of LegatePro." />
-        <meta name="twitter:image" content="https://jusbuckingham.com/images/grama-and-jus.jpeg" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              name: 'Jus K. Buckingham',
-              url: 'https://jusbuckingham.com/',
-              email: `mailto:${CONTACT_EMAIL}`,
-              jobTitle: 'Artist, Technologist, Entrepreneur',
-              image: 'https://jusbuckingham.com/images/grama-and-jus.jpeg',
-              sameAs: [
-                'https://legatepro.com/',
-                'https://podcasts.apple.com/us/podcast/jus-buckingham-keep-the-faith/id1527013923?i=1000508511584'
-              ]
-            })
-          }}
-        />
-      </Head>
-      <main id="main-content" role="main" className="flex flex-col items-center min-h-screen py-12 px-4 md:px-8 bg-gray-50 text-gray-900 space-y-6">
-        {/* Title and Subtitle */}
-        <div className="text-center">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-crimson">
-            Jus Buckingham
-          </h1>
-          <p className="mt-2 text-lg md:text-2xl italic text-gray-700">
-            Renaissance Man
-          </p>
+    <footer id="contact" className="bg-[#231b19] text-[#fffaf5]">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-8 px-6 py-10 sm:px-10">
+        <div className="min-w-0">
+          <h2 className="font-serif text-3xl">Get in touch</h2>
+          <a className={`mt-3 inline-block break-all ${LINK}`} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
-
-        {/* Profile Image */}
-        <div className="flex justify-center items-center bg-white rounded-xl shadow-md border border-gray-200 p-2">
-          <Image
-            src="/images/grama-and-jus.jpeg"
-            alt="Jus with his grandmother in Detroit"
-            width={500}
-            height={500}
-            sizes="(min-width: 768px) 500px, 100vw"
-            priority
-            className="object-contain rounded-lg"
-          />
-        </div>
-        {/* Sections */}
-        {sections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            aria-labelledby={`${section.id}-heading`}
-            className="mt-12 w-full max-w-4xl bg-white p-8 rounded-xl shadow-md"
-          >
-            <h2 id={`${section.id}-heading`} className="text-3xl md:text-4xl font-bold mb-4 text-crimson">
-              {section.title}
-            </h2>
-            {section.content}
-          </section>
-        ))}
-
-        {/* Contact Button */}
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className="mt-12 inline-block px-8 py-4 bg-crimson text-white font-semibold rounded-lg shadow-md hover:bg-dark-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-crimson relative z-10 pointer-events-auto"
-        >
-          Contact
-        </a>
-
-        {/* Footer */}
-        <footer className="mt-6 text-sm text-gray-600">
-          &copy; {new Date().getFullYear()} Jus Buckingham
-        </footer>
-      </main>
-      <style jsx>{`
-        html {
-          scroll-behavior: smooth;
-        }
-        .text-crimson {
-          color: #dc143c;
-        }
-        .hover\:bg-dark-crimson:hover {
-          background-color: #a40e2c;
-        }
-        :global(a:focus-visible), :global(button:focus-visible) {
-          outline: 2px solid #dc143c;
-          outline-offset: 2px;
-        }
-      `}</style>
-    </Layout>
-  );
-};
+        <p className="text-sm text-[#e0d2c9]">&copy; {new Date().getFullYear()} Jus Buckingham</p>
+      </div>
+    </footer>
+  </div>
+);
 
 export default Home;
