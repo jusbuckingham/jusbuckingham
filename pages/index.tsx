@@ -158,8 +158,8 @@ const Home: NextPage = () => (
 
       <section id="consulting" aria-labelledby="consulting-heading" className="mt-12 border-b border-[#d6ccc2] pb-12 md:mt-16 md:pb-16">
         <h2 id="consulting-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">Consulting</h2>
-        <p className="mt-3 text-base text-[#53453f]">$50 USD for a 30-minute Google Meet session ($100/hour).</p>
-        <p className="mt-2 max-w-xl text-[#53453f]">Request a session by email. Jus will follow up to confirm a time and send an invoice separately.</p>
+        <p className="mt-3 text-base text-[#53453f]">Sessions are 30 minutes on Google Meet.</p>
+        <p className="mt-2 max-w-xl text-[#53453f]">Email Jus to request a session. He’ll share the rate before you confirm and invoice you separately.</p>
         <div className="mt-7 grid gap-4 md:grid-cols-2">
           <div className="border border-[#d6ccc2] bg-[#f2ebe3] p-6 sm:p-8">
             <h3 className="font-serif text-3xl tracking-tight">Probate workflow consulting</h3>
