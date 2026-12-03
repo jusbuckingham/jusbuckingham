@@ -35,7 +35,6 @@ const favorites = [
   {
     category: 'Books',
     items: [
-      { name: 'The Fountainhead', url: 'https://en.wikipedia.org/wiki/The_Fountainhead' },
       { name: 'Atlas Shrugged', url: 'https://en.wikipedia.org/wiki/Atlas_Shrugged' },
       { name: 'Siddhartha', url: 'https://en.wikipedia.org/wiki/Siddhartha_(novel)' },
       { name: 'Post Office', url: 'https://en.wikipedia.org/wiki/Post_Office_(novel)' },
