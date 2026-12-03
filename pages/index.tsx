@@ -1,6 +1,7 @@
 import type { NextPage } from 'next';
 import Head from 'next/head';
 import Image from 'next/image';
+import { useRef, useState } from 'react';
 
 const SITE_URL = 'https://jusbuckingham.com/';
 const CONTACT_EMAIL = 'jus.buckingham@gmail.com';
@@ -16,19 +17,63 @@ const DESCRIPTION = `${NAME} is a software engineer, entrepreneur, and creative 
 const LINK = 'underline decoration-1 underline-offset-4 hover:decoration-2';
 const LABEL = 'text-sm font-semibold uppercase tracking-widest';
 
-function consultingEmail(subject: string) {
+function ConsultingRequest({ label, subject }: { label: string; subject: string }) {
+  const draftField = useRef<HTMLTextAreaElement>(null);
+  const [copyStatus, setCopyStatus] = useState('');
   const body = [
     'Hi Jus,',
     '',
-    'I’d like to request a 30-minute consulting session.',
+    `I’d like to request a 30-minute session about ${subject.toLowerCase()}.`,
     '',
     'What I’d like to discuss:',
     'Times that work for me (including my time zone):',
     '',
     'Thanks,',
-  ].join('\r\n');
+  ].join('\n');
+  const emailLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject + ' request')}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
 
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(body);
+      setCopyStatus('Message copied.');
+    } catch {
+      draftField.current?.focus();
+      draftField.current?.select();
+      setCopyStatus('Copy the selected text and paste it into your email.');
+    }
+  }
+
+  return (
+    <details className="mt-5">
+      <summary className="cursor-pointer font-semibold text-[#762039] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+        {label}
+      </summary>
+      <div className="mt-4 space-y-3">
+        <p>
+          <a className={`font-semibold text-[#762039] ${LINK}`} href={emailLink}>Open email app</a>
+        </p>
+        <p className="text-sm text-[#53453f]">
+          If your email app doesn’t open, copy the message and send it to <span className="break-all font-semibold">{CONTACT_EMAIL}</span>.
+        </p>
+        <textarea
+          ref={draftField}
+          aria-label={`${subject} email draft`}
+          className="block w-full resize-y rounded-sm border border-[#d6ccc2] bg-[#fffaf5] p-3 text-base text-[#231b19]"
+          defaultValue={body}
+          readOnly
+          rows={7}
+        />
+        <button
+          type="button"
+          className="rounded-sm border border-[#762039] px-3 py-2 font-semibold text-[#762039] hover:bg-[#f8f5ef] focus-visible:outline focus-visible:outline-2"
+          onClick={copyMessage}
+        >
+          Copy message
+        </button>
+        <p role="status" className="text-sm text-[#53453f]">{copyStatus}</p>
+      </div>
+    </details>
+  );
 }
 
 const favorites = [
@@ -164,12 +209,12 @@ const Home: NextPage = () => (
           <div className="border border-[#d6ccc2] bg-[#f2ebe3] p-6 sm:p-8">
             <h3 className="font-serif text-3xl tracking-tight">Probate workflow consulting</h3>
             <p className="mt-3 max-w-md leading-relaxed text-[#53453f]">For executors looking for a practical way to organize estate records, track responsibilities, and choose tools for the work.</p>
-            <a className={`mt-5 inline-block font-semibold text-[#762039] ${LINK}`} href={consultingEmail('Probate workflow consulting request')}>Request a probate session</a>
+            <ConsultingRequest label="Request a probate session" subject="Probate workflow consulting" />
           </div>
           <div className="border border-[#d6ccc2] bg-[#f2ebe3] p-6 sm:p-8">
             <h3 className="font-serif text-3xl tracking-tight">Technology &amp; AI consulting</h3>
             <p className="mt-3 max-w-md leading-relaxed text-[#53453f]">For teams exploring AI tools, evaluating where automation can help, or turning a software idea into a practical prototype.</p>
-            <a className={`mt-5 inline-block font-semibold text-[#762039] ${LINK}`} href={consultingEmail('Technology and AI consulting request')}>Request an AI consulting session</a>
+            <ConsultingRequest label="Request an AI consulting session" subject="Technology and AI consulting" />
           </div>
         </div>
       </section>
