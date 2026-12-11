@@ -154,9 +154,9 @@ const Home: NextPage = () => (
             <a className={`mt-5 inline-block font-semibold text-[#762039] ${LINK}`} href={`${BOOKING_URL}?service=probate#services`}>Book a probate session</a>
           </div>
           <div className="border border-[#d6ccc2] bg-[#f2ebe3] p-6 sm:p-8">
-            <h3 className="font-serif text-3xl tracking-tight">Technology &amp; AI consulting</h3>
-            <p className="mt-3 max-w-md leading-relaxed text-[#53453f]">For teams exploring AI tools, evaluating where automation can help, or turning a software idea into a practical prototype.</p>
-            <a className={`mt-5 inline-block font-semibold text-[#762039] ${LINK}`} href={`${BOOKING_URL}?service=ai#services`}>Book an AI consulting session</a>
+            <h3 className="font-serif text-3xl tracking-tight">Legal Technology Consulting</h3>
+            <p className="mt-3 max-w-md leading-relaxed text-[#53453f]">For law firms and legal teams choosing software, improving intake and document workflows, or deciding where AI can help.</p>
+            <a className={`mt-5 inline-block font-semibold text-[#762039] ${LINK}`} href={`${BOOKING_URL}?service=ai#services`}>Legal Technology Consulting</a>
           </div>
         </div>
       </section>
