@@ -7,15 +7,32 @@ const CONTACT_EMAIL = 'jus.buckingham@gmail.com';
 const PORTRAIT = '/images/grama-and-jus.jpeg';
 const PORTRAIT_URL = new URL(PORTRAIT, SITE_URL).href;
 const LEGATEPRO = 'https://legatepro.com/';
-const LEGATEPRO_RESOURCES = new URL('/knowledge-center', LEGATEPRO).href;
-const BOOKING_URL = 'https://jkb21.com/';
+const JKB21 = 'https://jkb21.com/';
+const SOCIAL_IMAGE = new URL('/images/jus-buckingham-social.jpg', SITE_URL).href;
+const SOCIAL_ALT = 'Jus Buckingham with his grandmother in Detroit. Founder, engineer, creative.';
 const GITHUB_PROFILE = 'https://github.com/jusbuckingham';
 const NAME = 'Jus Buckingham';
-const TITLE = `${NAME} | Software Engineer & LegatePro Founder`;
-const LEGATEPRO_NAME = 'LegatePro';
-const DESCRIPTION = `${NAME} is a software engineer, entrepreneur, and creative producer. He founded ${LEGATEPRO_NAME}, probate software for executors.`;
+const TITLE = `${NAME} | Founder, Software Engineer & Creative Producer`;
+const DESCRIPTION = `${NAME} is a founder, software engineer, and creative producer. His work spans systems architecture, entrepreneurship, legal technology, and live performance.`;
 const LINK = 'underline decoration-1 underline-offset-4 hover:decoration-2';
 const LABEL = 'text-sm font-semibold uppercase tracking-widest';
+
+const ventures = [
+  {
+    id: 'legatepro',
+    name: 'LegatePro',
+    role: 'Founder',
+    description: 'An AI-powered probate and estate administration platform that helps executors and estate professionals organize records, collaborate, and manage the financial work of settling an estate.',
+    url: LEGATEPRO,
+  },
+  {
+    id: 'jkb21',
+    name: 'JKB21',
+    role: 'Founder & Technology Consultant',
+    description: 'A boutique legal technology consultancy for legal organizations modernizing their systems, automating workflows, and adopting AI.',
+    url: JKB21,
+  },
+];
 
 const favorites = [
   {
@@ -51,12 +68,14 @@ const Home: NextPage = () => (
       <meta name="description" content={DESCRIPTION} key="description" />
       <meta property="og:title" content={TITLE} key="og:title" />
       <meta property="og:description" content={DESCRIPTION} key="og:description" />
-      <meta property="og:image" content={PORTRAIT_URL} key="og:image" />
-      <meta property="og:image:alt" content="Jus with his grandmother in Detroit" key="og:image:alt" />
+      <meta property="og:image" content={SOCIAL_IMAGE} key="og:image" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={SOCIAL_ALT} key="og:image:alt" />
       <meta name="twitter:title" content={TITLE} key="twitter:title" />
       <meta name="twitter:description" content={DESCRIPTION} key="twitter:description" />
-      <meta name="twitter:image" content={PORTRAIT_URL} key="twitter:image" />
-      <meta name="twitter:image:alt" content="Jus with his grandmother in Detroit" key="twitter:image:alt" />
+      <meta name="twitter:image" content={SOCIAL_IMAGE} key="twitter:image" />
+      <meta name="twitter:image:alt" content={SOCIAL_ALT} key="twitter:image:alt" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify({
           '@context': 'https://schema.org',
@@ -71,11 +90,12 @@ const Home: NextPage = () => (
             url: SITE_URL,
             description: DESCRIPTION,
             email: `mailto:${CONTACT_EMAIL}`,
-            jobTitle: ['Software Engineer', 'Entrepreneur', 'Creative Producer'],
+            jobTitle: ['Founder', 'Software Engineer', 'Creative Producer'],
             image: PORTRAIT_URL,
             sameAs: [GITHUB_PROFILE],
+            worksFor: ventures.map(({ name, url }) => ({ '@type': 'Organization', name, url })),
           },
-        }),
+        }).replace(/</g, '\\u003c'),
       }} />
     </Head>
 
@@ -87,8 +107,8 @@ const Home: NextPage = () => (
         <span className="font-serif text-xl font-bold">{NAME}</span>
         <nav aria-label="Primary" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:gap-x-8">
           <a className="hover:underline" href="#about">About</a>
-          <a className="hover:underline" href="#work">Work</a>
-          <a className="hover:underline" href="#consulting">Consulting</a>
+          <a className="hover:underline" href="#work">Ventures</a>
+          <a className="hover:underline" href="#creative">Creative</a>
           <a className="hover:underline" href="#favs">Favorites</a>
           <a className="hover:underline" href="#contact">Contact</a>
         </nav>
@@ -101,12 +121,12 @@ const Home: NextPage = () => (
           <h1 id="intro" className="font-serif text-[clamp(3.125rem,8vw,7.75rem)] leading-[0.94] tracking-tight text-[#541a2c]">
             {NAME}
           </h1>
-          <p className="mt-4 font-serif text-2xl italic text-[#762039]">Renaissance Man</p>
+          <p className="mt-4 font-serif text-2xl italic text-[#762039]">Founder. Engineer. Creative.</p>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-[#53453f] sm:text-xl">
-            {DESCRIPTION}
+            I build software and businesses, and I make creative work. My interests range from systems architecture and legal technology to production and live performance.
           </p>
           <a className="mt-7 inline-flex rounded-sm bg-[#762039] px-5 py-3 font-semibold text-white hover:bg-[#57162a]" href="#work">
-            See my work
+            Explore my ventures
           </a>
         </div>
         <div className="mx-auto w-full max-w-md border border-[#d6ccc2] bg-[#eee7df] p-2 md:mr-0">
@@ -124,41 +144,38 @@ const Home: NextPage = () => (
 
       <section id="about" aria-labelledby="about-heading" className="grid gap-5 border-t border-[#d6ccc2] py-10 md:grid-cols-3 md:gap-10 md:py-14">
         <h2 id="about-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">About Jus</h2>
-        <p id="interests" className="max-w-2xl text-lg leading-relaxed text-[#53453f] md:col-span-2">
-          Jus&#39; background includes software development, creative production, and live performance. His interests span art, business, and technology, with an emphasis on design and storytelling.
-        </p>
+        <div id="interests" className="max-w-2xl space-y-4 text-lg leading-relaxed text-[#53453f] md:col-span-2">
+          <p>Jus&#39; work draws on more than a decade of software engineering across technology, media and streaming, fintech, and e-commerce. He builds full-stack products and designs the systems behind them, from data models and integrations to AI-powered applications.</p>
+          <p>As a founder, he takes products from idea to implementation and makes the technical decisions that shape how they grow. His background in creative production and live performance informs how he thinks about design, storytelling, and the people who use what he builds.</p>
+        </div>
       </section>
 
-      <section id="work" aria-labelledby="work-heading" className="grid gap-9 rounded-sm bg-[#541a2c] p-7 text-[#fffaf5] sm:p-10 md:grid-cols-[1.35fr_1fr] md:gap-12 lg:p-14">
+      <section id="work" aria-labelledby="work-heading" className="rounded-sm bg-[#541a2c] p-7 text-[#fffaf5] sm:p-10 lg:p-14">
+        <h2 id="work-heading" className="font-serif text-5xl tracking-tight sm:text-6xl">Ventures</h2>
+        <div className="mt-8 divide-y divide-[#a87185]">
+          {ventures.map(({ id, name, role, description, url }) => (
+            <article id={id} key={id} className="grid gap-3 py-6 last:pb-0 md:grid-cols-[1fr_1.5fr] md:gap-10">
+              <div>
+                <h3 className="font-serif text-3xl tracking-tight sm:text-4xl">{name}</h3>
+                <p className="mt-2 text-sm font-semibold text-[#f5dde5]">{role}</p>
+              </div>
+              <div>
+                <p className="max-w-xl leading-relaxed">{description}</p>
+                <a className={`mt-3 inline-block font-semibold ${LINK}`} href={url}>Explore {name}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="creative" aria-labelledby="creative-heading" className="mt-12 grid gap-5 border-b border-[#d6ccc2] pb-10 md:mt-16 md:grid-cols-3 md:gap-10 md:pb-14">
         <div>
-          <p className={`${LABEL} text-[#eed0d9]`}>Featured work</p>
-          <h2 id="work-heading" className="mt-3 font-serif text-5xl tracking-tight sm:text-6xl">{LEGATEPRO_NAME}</h2>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed">While administering an estate, Jus saw how easily tasks and records get scattered across spreadsheets, email, and paper files. He built LegatePro to give executors one place to organize documents, track tasks and expenses, and prepare estate accounting reports.</p>
-          <a className="mt-6 inline-flex rounded-sm bg-[#fffaf5] px-5 py-3 font-semibold text-[#541a2c] outline-[#fffaf5] hover:bg-[#f1e1e6]" href={LEGATEPRO}>Visit LegatePro</a>
+          <p className={`${LABEL} mb-2 text-[#762039]`}>Renaissance Man</p>
+          <h2 id="creative-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">Creative life</h2>
         </div>
-        <div className="self-center border-t border-[#a87185] pt-7 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-          <h3 className="font-serif text-3xl tracking-tight">Resources for executors</h3>
-          <p className="mt-3 max-w-md leading-relaxed text-[#f5dde5]">LegatePro’s Knowledge Center includes checklists for executors and guides to estate inventory, probate accounting, and recordkeeping.</p>
-          <a className={`mt-4 inline-block font-semibold ${LINK}`} href={LEGATEPRO_RESOURCES}>Browse the probate guides</a>
-        </div>
-      </section>
-
-      <section id="consulting" aria-labelledby="consulting-heading" className="mt-12 border-b border-[#d6ccc2] pb-12 md:mt-16 md:pb-16">
-        <h2 id="consulting-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">Consulting</h2>
-        <p className="mt-3 text-base text-[#53453f]">Sessions are 30 minutes on Google Meet.</p>
-        <p className="mt-2 max-w-xl text-[#53453f]">Choose a time on JKB21 and review your total at checkout.</p>
-        <div className="mt-7 grid gap-4 md:grid-cols-2">
-          <div className="border border-[#d6ccc2] bg-[#f2ebe3] p-6 sm:p-8">
-            <h3 className="font-serif text-3xl tracking-tight">Probate workflow consulting</h3>
-            <p className="mt-3 max-w-md leading-relaxed text-[#53453f]">For executors looking for a practical way to organize estate records, track responsibilities, and choose tools for the work.</p>
-            <a className={`mt-5 inline-block font-semibold text-[#762039] ${LINK}`} href={`${BOOKING_URL}?service=probate#services`}>Book a probate session</a>
-          </div>
-          <div className="border border-[#d6ccc2] bg-[#f2ebe3] p-6 sm:p-8">
-            <h3 className="font-serif text-3xl tracking-tight">Legal Technology Consulting</h3>
-            <p className="mt-3 max-w-md leading-relaxed text-[#53453f]">For law firms and legal teams choosing software, improving intake and document workflows, or deciding where AI can help.</p>
-            <a className={`mt-5 inline-block font-semibold text-[#762039] ${LINK}`} href={`${BOOKING_URL}?service=ai#services`}>Legal Technology Consulting</a>
-          </div>
-        </div>
+        <p className="max-w-2xl text-lg leading-relaxed text-[#53453f] md:col-span-2">
+          Creative production and live performance have been part of Jus&#39; life alongside software. Film, music, and design continue to shape how he thinks about pace, attention, and how a story lands.
+        </p>
       </section>
 
       <section id="favs" aria-labelledby="favorites-heading" className="py-12 md:py-16">
@@ -182,10 +199,15 @@ const Home: NextPage = () => (
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-8 px-6 py-10 sm:px-10">
         <div className="min-w-0">
           <h2 className="font-serif text-3xl">Get in touch</h2>
+          <p className="mt-3 max-w-lg text-[#e0d2c9]">For media, speaking, creative collaborations, or general professional inquiries, email Jus.</p>
           <a className={`mt-3 inline-block break-all ${LINK}`} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
         <div className="space-y-3 text-sm text-[#e0d2c9]">
           <a className={LINK} href={GITHUB_PROFILE}>GitHub profile</a>
+          <nav id="consulting" aria-label="Work with my ventures" className="flex flex-wrap gap-x-4 gap-y-2">
+            <a className={LINK} href={JKB21}>Legal technology consulting</a>
+            <a className={LINK} href={LEGATEPRO}>Estate administration software</a>
+          </nav>
           <p>&copy; {new Date().getFullYear()} {NAME}</p>
         </div>
       </div>

@@ -1,17 +1,15 @@
 # Jus Buckingham
 
-**Renaissance Man**
-
-Jus Buckingham is a software engineer, entrepreneur, creative producer, and founder of LegatePro.
+The personal site of Jus Buckingham, founder, software engineer, and creative producer.
 
 [Visit jusbuckingham.com](https://jusbuckingham.com/)
 
 ## On the site
 
-- [About Jus](https://jusbuckingham.com/#about) covers his background in software development, creative production, and live performance.
-- [LegatePro](https://legatepro.com/) helps executors organize records, track tasks and expenses, and prepare estate accounting reports. Its [Knowledge Center](https://legatepro.com/knowledge-center) offers probate guides and checklists.
-- [Consulting](https://jusbuckingham.com/#consulting) offers 30-minute Google Meet sessions on probate workflows and technology and AI. Clients choose a time at [JKB21](https://jkb21.com/#services) and see the price at checkout.
-- [Favorites](https://jusbuckingham.com/#favs) lists selected books, films, and albums.
+- [About Jus](https://jusbuckingham.com/#about) covers his background in software engineering, entrepreneurship, and creative production.
+- [Ventures](https://jusbuckingham.com/#work) features [LegatePro](https://legatepro.com/), the estate administration platform, and [JKB21](https://jkb21.com/), the legal technology consultancy.
+- [Creative life](https://jusbuckingham.com/#creative) and [Favorites](https://jusbuckingham.com/#favs) share creative interests and selected books, films, and albums.
+- [Contact](https://jusbuckingham.com/#contact) is for personal, media, speaking, creative, and general professional inquiries.
 
 ## Local development
 
