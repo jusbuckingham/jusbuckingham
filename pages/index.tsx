@@ -205,7 +205,7 @@ const Home: NextPage = () => (
         <div className="space-y-3 text-sm text-[#e0d2c9]">
           <a className={LINK} href={GITHUB_PROFILE}>GitHub profile</a>
           <nav id="consulting" aria-label="Work with my ventures" className="flex flex-wrap gap-x-4 gap-y-2">
-            <a className={LINK} href={JKB21}>Legal technology consulting</a>
+            <a className={LINK} href={JKB21}>Custom software consulting</a>
             <a className={LINK} href={LEGATEPRO}>Estate administration software</a>
           </nav>
           <p>&copy; {new Date().getFullYear()} {NAME}</p>
