@@ -29,7 +29,7 @@ const ventures = [
     id: 'jkb21',
     name: 'JKB21',
     role: 'Founder & Technology Consultant',
-    description: 'A boutique legal technology consultancy for legal organizations modernizing their systems, automating workflows, and adopting AI.',
+    description: 'An independent consultancy that builds custom software for legal and entertainment professionals, including internal tools, workflow automation, and systems integrations.',
     url: JKB21,
   },
 ];
